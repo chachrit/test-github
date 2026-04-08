@@ -1,25 +1,26 @@
 <?php
-$file = 'data.json';
-// 1. อ่านข้อมูลจาก JSON มาแปลงเป็น Array ใน PHP
-$data = json_decode(file_get_contents($file), true);
+require_once 'functions.php';
 
-// 2. Logic การคำนวณยอดคงเหลือ
-$balance = 0;
-foreach ($data as $item) {
-    if ($item['type'] == 'income') $balance += $item['amount'];
-    else $balance -= $item['amount'];
+// จัดการการส่งฟอร์ม (POST)
+if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+    addData($_POST['title'], $_POST['amount'], $_POST['type']);
+    header("Location: index.php");
+    exit;
 }
 
-// 3. Logic การบันทึกข้อมูล (เมื่อมีการกดปุ่ม Save)
-if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-    $newItem = [
-        'title' => $_POST['title'],
-        'amount' => (float)$_POST['amount'],
-        'type' => $_POST['type']
-    ];
-    $data[] = $newItem; // เพิ่มข้อมูลใหม่ต่อท้าย
-    file_put_contents($file, json_encode($data, JSON_PRETTY_PRINT)); // เซฟกลับลงไฟล์
-    header("Location: index.php"); // รีเฟรชหน้า
+// จัดการการลบ (GET)
+if (isset($_GET['delete'])) {
+    deleteData($_GET['delete']);
+    header("Location: index.php");
+    exit;
+}
+
+$data = getAllData();
+
+// คำนวณยอดคงเหลือ
+$balance = 0;
+foreach ($data as $item) {
+    $balance += ($item['type'] == 'income') ? $item['amount'] : -$item['amount'];
 }
 ?>
 
@@ -47,7 +48,8 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                     <?= number_format($item['amount']) ?>
                 </b>
             </li>
-        <?php endforeach; ?>
+        <?php endforeach; 
+        ?>
     </ul>
 </body>
 </html>
