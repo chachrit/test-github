@@ -1,11 +1,17 @@
 <?php
 require_once 'functions.php';
 
+$error = "";
 // จัดการการส่งฟอร์ม (POST)
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-    addData($_POST['title'], $_POST['amount'], $_POST['type']);
-    header("Location: index.php");
-    exit;
+    $result = addData($_POST['title'], $_POST['amount'], $_POST['type']);
+    
+    if ($result === true) {
+        header("Location: index.php");
+        exit;
+    } else {
+        $error = $result; // ถ้าไม่สำเร็จ เอาข้อความผิดพลาดมาเก็บไว้
+    }
 }
 
 // จัดการการลบ (GET)
@@ -28,6 +34,11 @@ foreach ($data as $item) {
 <html>
 <body>
     <h1>ยอดเงินคงเหลือ: <?= number_format($balance) ?> บาท</h1>
+    <?php if ($error): ?>
+    <div style="color: red; background: #fee; padding: 10px; border: 1px solid red;">
+        ⚠️ <?= $error ?>
+    </div>
+    <?php endif; ?>
 
     <form method="POST">
         <input type="text" name="title" placeholder="รายการ" required>

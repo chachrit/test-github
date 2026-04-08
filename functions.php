@@ -16,7 +16,15 @@ function getAllData() {
 // ฟังก์ชันสำหรับเพิ่มข้อมูลใหม่
 function addData($title, $amount, $type) {
     global $file;
-    $data = getAllData();
+
+    // 1. ตรวจสอบข้อมูล (Validation Logic)
+    if (empty(trim($title))) {
+        return "กรุณากรอกชื่อรายการ";
+    }
+    if (!is_numeric($amount) || $amount <= 0) {
+        return "จำนวนเงินต้องเป็นตัวเลขที่มากกว่า 0";
+    }
+    $data = getAllData();   
     $data[] = [
         'title' => $title,
         'amount' => (float)$amount,
@@ -24,6 +32,7 @@ function addData($title, $amount, $type) {
         'date' => date('Y-m-d H:i:s') // แถม: เก็บวันที่บันทึกด้วย
     ];
     saveToFile($data);
+    return true; // ส่งค่า true กลับไปบอกว่าสำเร็จ
 }
 
 // ฟังก์ชันสำหรับลบข้อมูล
