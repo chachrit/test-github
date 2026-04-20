@@ -77,6 +77,7 @@ foreach ($data as $item) {
                                     <th>Description</th>
                                     <th>Type</th>
                                     <th>Amount</th>
+                                    <th>Date</th>
                                     <th>Action</th>
                                 </tr>
                             </thead>
@@ -92,6 +93,7 @@ foreach ($data as $item) {
                                         <td class="<?= $item['type'] == 'income' ? 'text-success' : 'text-danger' ?>">
                                             <?= number_format($item['amount'], 2) ?>
                                         </td>
+                                        <td class="text-muted small"><?= htmlspecialchars($item['date'] ?? '-') ?></td>
                                         <td>
                                             <a href="?delete=<?= $index ?>" class="btn btn-sm btn-outline-danger">Delete</a>
                                         </td>
