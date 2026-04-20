@@ -75,6 +75,7 @@ foreach ($data as $item) {
                             <thead>
                                 <tr>
                                     <th>Description</th>
+                                    <th>Type</th>
                                     <th>Amount</th>
                                     <th>Action</th>
                                 </tr>
@@ -82,7 +83,12 @@ foreach ($data as $item) {
                             <tbody>
                                 <?php foreach ($data as $index => $item): ?>
                                     <tr>
-                                        <td><?= $item['title'] ?></td>
+                                        <td><?= htmlspecialchars($item['title']) ?></td>
+                                        <td>
+                                            <span class="badge <?= $item['type'] == 'income' ? 'bg-success' : 'bg-danger' ?>">
+                                                <?= $item['type'] == 'income' ? 'Income' : 'Expense' ?>
+                                            </span>
+                                        </td>
                                         <td class="<?= $item['type'] == 'income' ? 'text-success' : 'text-danger' ?>">
                                             <?= number_format($item['amount'], 2) ?>
                                         </td>
